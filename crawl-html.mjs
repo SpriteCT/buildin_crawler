@@ -56,6 +56,14 @@ const CFG = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Имя папки для одного прогона (локальные дата и время) — чтобы несколько
+ *  запусков не перезаписывали файлы друг друга внутри OUT_DIR. */
+function runFolderName() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+}
+
 function sanitizeChars(str) {
   return (str || '')
     .replace(/[\x00-\x1f]/g, '')
@@ -599,7 +607,9 @@ async function crawlContent(ctx, page, pages, idIndex) {
     process.exit(1);
   }
 
+  CFG.OUT_DIR = path.join(CFG.OUT_DIR, runFolderName());
   await fs.mkdir(CFG.OUT_DIR, { recursive: true });
+  console.log(`Папка прогона: ./${CFG.OUT_DIR}`);
 
   const LOGIN_MODE = process.argv.includes('--login');
 
