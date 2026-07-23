@@ -1,12 +1,11 @@
 {
   "name": "buildin-crawler",
   "version": "1.0.0",
-  "description": "Офлайн-экспортёр страниц buildin.ai: полные HTML-снимки (с картинками/видео/файлами), Markdown-экспорт и поиск вложений.",
+  "description": "Офлайн-экспортёр страниц buildin.ai: полные HTML-снимки (с картинками/видео/файлами) и поиск вложений.",
   "private": true,
   "type": "module",
   "scripts": {
     "crawl:html": "node crawl-html.mjs",
-    "crawl:md": "node crawl.mjs",
     "find-files": "node find-files.mjs"
   },
   "keywords": [
@@ -18,8 +17,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "playwright": "^1.61.1",
-    "turndown": "^7.2.4",
-    "turndown-plugin-gfm": "^1.0.2"
+    "playwright": "^1.61.1"
   }
 }

@@ -5,7 +5,6 @@ node_modules/
 profile/
 
 # результаты работы краулеров
-out/
 out-html/
 out-files/
 files-todo.tsv

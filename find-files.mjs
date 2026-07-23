@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * buildin.ai file finder & downloader — рекурсивно обходит дерево страниц
- * через тот же внутренний API, что и crawl.mjs / crawl-html.mjs
+ * через тот же внутренний API, что и crawl-html.mjs
  * (GET /api/docs/{uuid}), и находит вложенные файлы (блоки типа "file":
  * pdf, zip, docx, pptx и т.д.), которые НЕ являются картинками/видео и
  * поэтому не скачиваются основными краулерами.
@@ -146,7 +146,7 @@ async function fetchDocBlocks(ctx, uuid) {
 }
 
 /** Ближайшие дочерние страницы (type 0) и ссылки-на-страницы (type 16),
- *  с проходом через контейнеры насквозь — как в crawl.mjs/crawl-html.mjs. */
+ *  с проходом через контейнеры насквозь — как в crawl-html.mjs. */
 function directChildPages(blocksMap, rootUuid) {
   const result = [];
   function walk(uuid, isRoot) {
