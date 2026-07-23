@@ -1,0 +1,14 @@
+# зависимости
+node_modules/
+
+# профиль браузера — сохранённая сессия входа в buildin.ai (чувствительные данные!)
+profile/
+
+# результаты работы краулеров
+out/
+out-html/
+out-files/
+files-todo.tsv
+
+# локальные настройки Claude Code
+.claude/settings.local.json
